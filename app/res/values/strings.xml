@@ -16,7 +16,7 @@
     <string name="item_title">Co prodáváte?</string>
     <string name="item_remove">Kterou položku odebrat?</string>
     <string name="backspace">Smazat</string>
-    <string name="today">Dnes %1$s</string>
+    <string name="today">Dnes %1$s ›</string>
     <string name="next_sale">Další tržba</string>
 
     <string name="result_sending">Odesílám…</string>
