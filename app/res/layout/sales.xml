@@ -12,11 +12,10 @@
         android:paddingRight="16dp">
 
         <Button
-            style="@style/Plain"
+            style="@style/Back"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:onClick="onClose"
-            android:text="@string/back" />
+            android:onClick="onClose" />
 
         <TextView
             android:layout_width="0dp"

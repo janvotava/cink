@@ -7,6 +7,7 @@
     <string name="cancel">Zrušit</string>
     <string name="close">Zavřít</string>
     <string name="back">Zpět</string>
+    <string name="nav_back">‹ Zpět</string>
 
     <string name="test_badge">TEST</string>
     <string name="register">Zaevidovat</string>
