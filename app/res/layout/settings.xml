@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:paddingLeft="4dp"
+        android:paddingRight="16dp">
+
+        <Button
+            style="@style/Plain"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:onClick="onClose"
+            android:text="@string/back" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:text="@string/settings"
+            android:textColor="@color/ink"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:focusableInTouchMode="true"
+            android:orientation="vertical"
+            android:paddingBottom="24dp"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp">
+
+            <TextView style="@style/Section" android:text="@string/mode_title" />
+
+            <TextView
+                android:id="@+id/mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/ink"
+                android:textSize="17sp" />
+
+            <Button
+                android:id="@+id/mode_switch"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="6dp"
+                android:onClick="onSwitchMode"
+                android:textAllCaps="false"
+                android:textSize="17sp" />
+
+            <Button
+                android:id="@+id/test_connection"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="6dp"
+                android:onClick="onTestConnection"
+                android:text="@string/test_connection"
+                android:textAllCaps="false"
+                android:textSize="17sp" />
+
+            <ProgressBar
+                android:id="@+id/progress"
+                style="@android:style/Widget.Material.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:indeterminate="true"
+                android:visibility="invisible" />
+
+            <TextView style="@style/Section" android:text="@string/certificate_title" />
+
+            <TextView
+                android:id="@+id/certificate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/ink"
+                android:textSize="17sp" />
+
+            <Button
+                android:id="@+id/pick_certificate"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="6dp"
+                android:onClick="onPickCertificate"
+                android:text="@string/pick_certificate"
+                android:textAllCaps="false"
+                android:textSize="17sp" />
+
+            <TextView style="@style/Section" android:text="@string/unit" />
+
+            <EditText
+                android:id="@+id/unit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/unit_hint"
+                android:inputType="number"
+                android:singleLine="true"
+                android:textSize="19sp" />
+
+            <TextView style="@style/Section" android:text="@string/register_name" />
+
+            <EditText
+                android:id="@+id/register_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textNoSuggestions|textVisiblePassword"
+                android:singleLine="true"
+                android:textSize="19sp" />
+
+            <TextView style="@style/Section" android:text="@string/receipt_section" />
+
+            <TextView style="@style/FieldLabel" android:labelFor="@+id/ico" android:text="@string/ico" />
+
+            <EditText
+                android:id="@+id/ico"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:singleLine="true"
+                android:textSize="17sp" />
+
+            <Button
+                android:id="@+id/find_company"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:onClick="onFindCompany"
+                android:text="@string/find_company"
+                android:textAllCaps="false"
+                android:textSize="17sp" />
+
+            <TextView style="@style/FieldLabel" android:labelFor="@+id/company" android:text="@string/company" />
+
+            <EditText
+                android:id="@+id/company"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences|textNoSuggestions"
+                android:singleLine="true"
+                android:textSize="17sp" />
+
+            <TextView style="@style/FieldLabel" android:labelFor="@+id/street" android:text="@string/street" />
+
+            <EditText
+                android:id="@+id/street"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences|textNoSuggestions"
+                android:singleLine="true"
+                android:textSize="17sp" />
+
+            <TextView style="@style/FieldLabel" android:labelFor="@+id/city" android:text="@string/city" />
+
+            <EditText
+                android:id="@+id/city"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences|textNoSuggestions"
+                android:singleLine="true"
+                android:textSize="17sp" />
+
+            <TextView style="@style/FieldLabel" android:labelFor="@+id/dic" android:text="@string/dic" />
+
+            <EditText
+                android:id="@+id/dic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapCharacters|textNoSuggestions"
+                android:singleLine="true"
+                android:textSize="17sp" />
+
+            <TextView style="@style/FieldLabel" android:labelFor="@+id/receipt_item" android:text="@string/receipt_item_label" />
+
+            <EditText
+                android:id="@+id/receipt_item"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/receipt_item_hint"
+                android:inputType="textCapSentences"
+                android:singleLine="true"
+                android:textSize="17sp" />
+
+            <TextView style="@style/FieldLabel" android:labelFor="@+id/receipt_footer" android:text="@string/receipt_footer_label" />
+
+            <EditText
+                android:id="@+id/receipt_footer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/receipt_footer"
+                android:inputType="textMultiLine|textCapSentences"
+                android:maxLines="5"
+                android:textSize="17sp" />
+
+            <Button
+                android:id="@+id/pick_logo"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:onClick="onPickLogo"
+                android:text="@string/pick_logo"
+                android:textAllCaps="false"
+                android:textSize="17sp" />
+
+            <Button
+                android:id="@+id/print_sample"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:onClick="onPrintSample"
+                android:text="@string/print_sample"
+                android:textAllCaps="false"
+                android:textSize="17sp" />
+
+            <CheckBox
+                android:id="@+id/auto_print"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="@string/auto_print"
+                android:textSize="17sp" />
+
+            <CheckBox
+                android:id="@+id/sound"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:text="@string/sound"
+                android:textSize="17sp" />
+
+            <Button
+                android:id="@+id/pin"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:onClick="onPin"
+                android:textAllCaps="false"
+                android:textSize="17sp" />
+
+            <TextView
+                android:id="@+id/about"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:textColor="@color/muted"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

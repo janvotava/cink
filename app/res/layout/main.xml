@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="9dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/today"
+                style="@style/Plain"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:onClick="onSales" />
+
+            <TextView
+                android:id="@+id/test_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/badge"
+                android:paddingBottom="2dp"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:paddingTop="2dp"
+                android:text="@string/test_badge"
+                android:textColor="@color/ink"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <ImageButton
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/settings"
+                android:onClick="onSettings"
+                android:src="@drawable/ic_settings" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/notice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="3dp"
+            android:onClick="onSales"
+            android:padding="6dp"
+            android:textColor="@color/waiting"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="128dp"
+            android:gravity="center_vertical|end"
+            android:orientation="vertical"
+            android:paddingRight="10dp">
+
+            <TextView
+                android:id="@+id/items"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:ellipsize="start"
+                android:gravity="end|center_vertical"
+                android:onClick="onItems"
+                android:singleLine="true"
+                android:textColor="@color/muted"
+                android:textSize="16sp"
+                android:visibility="invisible" />
+
+            <TextView
+                android:id="@+id/item_name"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:drawablePadding="8dp"
+                android:drawableRight="@drawable/ic_edit"
+                android:ellipsize="end"
+                android:gravity="center_vertical"
+                android:onClick="onItemName"
+                android:paddingLeft="12dp"
+                android:singleLine="true"
+                android:textColor="@color/ok"
+                android:textSize="18sp" />
+            <TextView
+                android:id="@+id/amount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:singleLine="true"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <LinearLayout style="@style/KeyRow">
+                <Button style="@style/Key" android:text="1" />
+                <Button style="@style/Key" android:text="2" />
+                <Button style="@style/Key" android:text="3" />
+            </LinearLayout>
+            <LinearLayout style="@style/KeyRow">
+                <Button style="@style/Key" android:text="4" />
+                <Button style="@style/Key" android:text="5" />
+                <Button style="@style/Key" android:text="6" />
+            </LinearLayout>
+            <LinearLayout style="@style/KeyRow">
+                <Button style="@style/Key" android:text="7" />
+                <Button style="@style/Key" android:text="8" />
+                <Button style="@style/Key" android:text="9" />
+            </LinearLayout>
+            <LinearLayout style="@style/KeyRow">
+                <Button style="@style/Key" android:text="," />
+                <Button style="@style/Key" android:text="0" />
+                <ImageButton
+                    android:id="@+id/backspace"
+                    style="@style/Key"
+                    android:contentDescription="@string/backspace"
+                    android:onClick="onBackspace"
+                    android:src="@drawable/ic_backspace" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/register"
+            style="@style/Primary"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_margin="3dp"
+            android:onClick="onRegister"
+            android:text="@string/register" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/result"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <ProgressBar
+            android:id="@+id/result_progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:indeterminateTint="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/result_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp" />
+
+        <TextView
+            android:id="@+id/result_amount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="sans-serif-medium"
+            android:singleLine="true"
+            android:textColor="#FFFFFF"
+            android:textSize="48sp" />
+
+        <TextView
+            android:id="@+id/result_detail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/result_print"
+            style="@style/Plain"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginBottom="8dp"
+            android:onClick="onPrint"
+            android:text="@string/print_receipt"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/result_next"
+            style="@style/Primary"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:background="@drawable/key"
+            android:onClick="onResultClose"
+            android:text="@string/next_sale"
+            android:textColor="@color/ink" />
+    </LinearLayout>
+</FrameLayout>

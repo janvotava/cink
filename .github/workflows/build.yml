@@ -1,0 +1,70 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Android SDK
+        run: |
+          (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+          echo "ANDROID_JAR=$ANDROID_HOME/platforms/android-34/android.jar" >> "$GITHUB_ENV"
+          echo "ANDROID_BUILD_TOOLS=$ANDROID_HOME/build-tools/34.0.0" >> "$GITHUB_ENV"
+      - run: tools/test.sh
+      - run: tools/build.sh --unsigned
+      - name: Check that the tag matches the version
+        if: github.ref_type == 'tag'
+        run: |
+          grep -qF "android:versionName=\"${GITHUB_REF_NAME#v}\"" app/AndroidManifest.xml ||
+            { echo "::error::$GITHUB_REF_NAME does not match versionName in the manifest"; exit 1; }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: unsigned
+          path: build/unsigned.apk
+          if-no-files-found: error
+
+  # The only job that sees the key. It runs no code from the repository, and the "release" environment
+  # lets it start only for version tags and after an approval.
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: unsigned
+      - name: Sign
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          [ -n "$SIGNING_KEY" ] && [ -n "$SIGNING_PASSWORD" ] ||
+            { echo "::error::SIGNING_KEY or SIGNING_PASSWORD is missing in the release environment"; exit 1; }
+          umask 077
+          printf %s "$SIGNING_KEY" | base64 -d > "$RUNNER_TEMP/cink.jks"
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          "$signer" sign --ks "$RUNNER_TEMP/cink.jks" --ks-key-alias cink --ks-pass env:SIGNING_PASSWORD \
+            --min-sdk-version 22 --out "cink-${GITHUB_REF_NAME#v}.apk" unsigned.apk
+          rm "$RUNNER_TEMP/cink.jks"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" cink-*.apk --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
