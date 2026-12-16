@@ -272,7 +272,6 @@ public final class MainActivity extends Activity {
         if (s.status == Sale.REGISTERED) {
             title = R.string.result_registered;
             color = R.color.ok;
-            detail = getString(R.string.pok, s.pok);
         } else if (s.status == Sale.REJECTED) {
             title = R.string.result_rejected;
             color = R.color.error;
