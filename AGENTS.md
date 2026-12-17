@@ -32,7 +32,7 @@ To release, raise `versionCode` and `versionName` in `app/AndroidManifest.xml` a
 ### Life of a sale
 
 1. `MainActivity.createSale` checks the clock and certificate. `Db.create` takes the next number and stores the sale in one transaction, including the finished `Data` element (`Message.data`).
-2. `SendService`, a single-threaded queue, wraps that stored `Data` in a newly signed message for every attempt (`Message.sign`), posts it (`Client`) and stores the outcome (`Response`). `WakeReceiver` restarts it after boot, on connectivity changes and at the alarm for the next retry.
+2. `SendService`, a single-threaded queue, wraps that stored `Data` in a newly signed message for every attempt (`Message.sign`), posts it (`Client`) and stores the outcome (`Response`). `WakeReceiver` restarts it after boot or an update, on connectivity changes and at the alarm for the next retry.
 3. Activities refresh on the `SendService.CHANGED` broadcast.
 
 Rules that span these classes:
@@ -55,6 +55,10 @@ Rules that span these classes:
 ### Playground and production
 
 Everything goes to the Playground, with the bundled public certificate (`app/assets/playground.p12`) and unit 303, until production is switched on in the settings. That requires an imported certificate, a unit number and a successful verify-only message. The unit number and register name can only be edited outside production, because the switch verifies them. The production key is kept in AndroidKeyStore, the `.p12` file and its password are not. Sales of the two environments share the tables, separated by the `playground` column.
+
+### Updates
+
+The button in the settings (`Update`) reads the latest GitHub release, so the repository has to stay public under its name, and each release needs one APK and a higher `versionCode`. It checks the SHA-256 given by GitHub and hands the APK to the system installer, which checks the signing key. GitHub's servers use roots that Android 5.1 may not know, so they are bundled (`app/assets/*.pem`) and trusted for updates only. If GitHub moves to another authority, tills with the old roots have to be updated over adb.
 
 ### Device specifics
 

@@ -6,7 +6,7 @@ import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 
-/** Restarts sending after boot, when the network comes back and at the planned time. */
+/** Restarts sending after boot or an update, when the network comes back and at the planned time. */
 public final class WakeReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {

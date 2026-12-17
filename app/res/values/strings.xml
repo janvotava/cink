@@ -150,4 +150,15 @@
     <string name="pin_wrong">Špatný PIN.</string>
     <string name="pin_locked">Moc špatných pokusů. Zkuste to za %1$d s.</string>
     <string name="pin_saved">Nastavení je zamčené. PIN si zapište, v pokladně ho nejde zjistit.</string>
+
+    <string name="update_check">Zkontrolovat aktualizace</string>
+    <string name="update_checking">Zjišťuji novou verzi…</string>
+    <string name="update_downloading">Stahuji novou verzi…</string>
+    <string name="update_none">Máte nejnovější verzi.</string>
+    <string name="update_found">Je k dispozici nová verze %1$s. Po stažení ještě potvrďte instalaci. Tržby i nastavení zůstanou.</string>
+    <string name="update_download">Stáhnout</string>
+    <string name="update_unavailable">Novou verzi se nepodařilo zjistit. Zkontrolujte internet a zkuste to později.</string>
+    <string name="update_failed">Aktualizace se nepovedla. Zkuste to později.</string>
+    <string name="update_unknown_sources">Nejdřív v nastavení zabezpečení povolte „Neznámé zdroje“, pak se vraťte a zkuste to znovu.</string>
+    <string name="update_open_settings">Otevřít nastavení</string>
 </resources>

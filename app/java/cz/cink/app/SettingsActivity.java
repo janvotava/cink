@@ -23,6 +23,7 @@ import cz.cink.eet.Credentials;
 import cz.cink.eet.Message;
 import cz.cink.eet.PragueTime;
 import cz.cink.eet.Response;
+import java.io.File;
 import java.io.InputStream;
 
 /** Certificate, unit number and the switch between the test server and real registration. */
@@ -170,6 +171,91 @@ public final class SettingsActivity extends Activity {
                 saveFields();
             }
         }.execute();
+    }
+
+    public void onCheckUpdate(View v) {
+        setUpdateButton(R.string.update_checking, false);
+        new AsyncTask<Void, Void, Update>() {
+            private boolean failed;
+
+            @Override
+            protected Update doInBackground(Void... v) {
+                try {
+                    return Update.find(SettingsActivity.this);
+                } catch (Exception e) {
+                    Log.e("Cink", "Update check failed", e);
+                    failed = true;
+                    return null;
+                }
+            }
+
+            @Override
+            protected void onPostExecute(final Update u) {
+                if (isFinishing() || isDestroyed()) return;
+                setUpdateButton(R.string.update_check, true);
+                if (u == null) {
+                    MainActivity.alert(SettingsActivity.this,
+                            getString(failed ? R.string.update_unavailable : R.string.update_none));
+                    return;
+                }
+                confirm(getString(R.string.update_found, u.version), R.string.update_download, new Runnable() {
+                    @Override
+                    public void run() {
+                        downloadUpdate(u);
+                    }
+                });
+            }
+        }.execute();
+    }
+
+    private void downloadUpdate(final Update u) {
+        // The system installer would refuse the APK.
+        if (android.provider.Settings.Secure.getInt(getContentResolver(),
+                android.provider.Settings.Secure.INSTALL_NON_MARKET_APPS, 1) == 0) {
+            confirm(getString(R.string.update_unknown_sources), R.string.update_open_settings, new Runnable() {
+                @Override
+                public void run() {
+                    open(new Intent(android.provider.Settings.ACTION_SECURITY_SETTINGS));
+                }
+            });
+            return;
+        }
+        setUpdateButton(R.string.update_downloading, false);
+        new AsyncTask<Void, Void, File>() {
+            @Override
+            protected File doInBackground(Void... v) {
+                try {
+                    return u.download(SettingsActivity.this);
+                } catch (Exception e) {
+                    Log.e("Cink", "Update download failed", e);
+                    return null;
+                }
+            }
+
+            @Override
+            protected void onPostExecute(File apk) {
+                if (isFinishing() || isDestroyed()) return;
+                setUpdateButton(R.string.update_check, true);
+                if (apk == null) MainActivity.alert(SettingsActivity.this, getString(R.string.update_failed));
+                else open(new Intent(Intent.ACTION_VIEW)
+                        .setDataAndType(Uri.fromFile(apk), "application/vnd.android.package-archive"));
+            }
+        }.execute();
+    }
+
+    private void open(Intent i) {
+        try {
+            startActivity(i);
+        } catch (ActivityNotFoundException e) {
+            Log.e("Cink", "Nothing can open " + i, e);
+            MainActivity.alert(this, getString(R.string.update_failed));
+        }
+    }
+
+    private void setUpdateButton(int text, boolean enabled) {
+        Button b = (Button) findViewById(R.id.check_update);
+        b.setText(text);
+        b.setEnabled(enabled);
     }
 
     public void onPickLogo(View v) {

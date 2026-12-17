@@ -16,7 +16,7 @@ A simple Android till for Czech electronic sales registration (EET 2.0). Type an
 
 ## Install
 
-Download the APK from the latest release and run `adb install -r cink-*.apk`.
+Download the APK from the latest release and run `adb install -r cink-*.apk`. Later versions can be installed from the settings (*Zkontrolovat aktualizace*).
 
 Cink starts in test mode. To register real sales, get a certificate (`.p12`) and an evidence unit number from the MOJE daně portal, enter both in the settings and switch to production.
 

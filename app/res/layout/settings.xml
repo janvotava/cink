@@ -243,6 +243,15 @@
                 android:textAllCaps="false"
                 android:textSize="17sp" />
 
+            <Button
+                android:id="@+id/check_update"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:onClick="onCheckUpdate"
+                android:text="@string/update_check"
+                android:textAllCaps="false"
+                android:textSize="17sp" />
+
             <TextView
                 android:id="@+id/about"
                 android:layout_width="match_parent"
