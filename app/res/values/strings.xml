@@ -94,7 +94,7 @@
     <string name="connection_ok">Spojení funguje. Zkouška se nikam nezapsala.</string>
     <string name="connection_failed">Zkouška se nepovedla.\n\n%1$s</string>
     <string name="sound">Cinknout po zaevidování</string>
-    <string name="about">Cink 0.2\n© 2026 Honzík Votava\nPro maminku s láskou ❤</string>
+    <string name="about">Cink 0.3\n© 2026 Honzík Votava\nPro maminku s láskou ❤</string>
 
     <string name="open_clock_settings">Nastavit čas</string>
     <string name="wrong_time_zone">Pokladna nemá nastavené české časové pásmo, tržba by měla špatný čas. Vyberte pásmo Praha a zkontrolujte hodiny.</string>
